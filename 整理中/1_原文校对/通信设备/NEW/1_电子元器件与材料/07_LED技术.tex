@@ -166,6 +166,51 @@ LED需要恒流驱动才能保证稳定工作。常用的驱动方式：
 
 驱动电路需考虑：恒流精度、效率、散热、保护功能。
 
+\subsection{LED限流电阻的估算}
+\label{subsec:led_current_limit_resistor}
+
+LED是电流型器件，必须串联限流电阻才能接到直流电源上。限流电阻按欧姆定律估算：
+
+\begin{equation}
+R=\frac{U_{\mathrm{S}}-U_{\mathrm{F}}}{I_{\mathrm{F}}},\qquad
+P_R=(U_{\mathrm{S}}-U_{\mathrm{F}})\,I_{\mathrm{F}}
+\label{eq:led_resistor}
+\end{equation}
+
+其中$U_{\mathrm{S}}$为电源电压，$U_{\mathrm{F}}$为LED正向压降（红、黄光约2\,V，蓝、白光约3\,V），$I_{\mathrm{F}}$为期望工作电流。普通指示灯取5$\sim$10\,mA即可；电阻额定功率应至少为计算值的2倍。
+
+表~\ref{tab:led_resistor_values}列出常见电源电压下的限流电阻经验值，并以红色LED（$U_{\mathrm{F}}\approx2\,\mathrm{V}$）估算电流：
+
+\begin{table}[htbp]
+\centering
+\caption{LED限流电阻经验值（按红光LED $U_{\mathrm{F}}\approx2\,\mathrm{V}$估算）}
+\label{tab:led_resistor_values}
+\begin{tabular}{|c|c|c|c|}
+\hline
+电源电压 & 串联电阻 & 估算电流 & 说明 \\
+\hline
+220\,V交流 & 100\,k$\Omega$ & 约1\,mA & 需反并联二极管，电阻功率$\ge 1/2$\,W \\
+\hline
+24$\sim$36\,V & 4.7\,k$\Omega$ & 4.7$\sim$7.2\,mA & 指示亮度合适 \\
+\hline
+12\,V & 1\,k$\Omega$ & 约10\,mA & 最常用的标准值 \\
+\hline
+9\,V & 450\,$\Omega$ & 约15.6\,mA & 450\,$\Omega$非E24常用值，建议470\,$\Omega$ \\
+\hline
+5\,V & 330\,$\Omega$ & 约9\,mA & 安全起步值 \\
+\hline
+\end{tabular}
+\end{table}
+
+几点说明：
+
+\begin{itemize}
+    \item \textbf{红/黄与蓝/白LED的差别}：上述阻值按红光LED约2\,V压降估算；若换成蓝光或白光LED（约3\,V），实际电流更小，例如12\,V配1\,k$\Omega$约为9\,mA，5\,V配330\,$\Omega$约为6\,mA，通常仍然安全。
+    \item \textbf{9\,V挡的450\,$\Omega$}：450\,$\Omega$不属于E24常用阻值，最接近的标准值为470\,$\Omega$（E24）或453\,$\Omega$（E96）；对应电流约15\,mA，亮度偏高，若追求寿命可取680\,$\Omega$（约10\,mA）。
+    \item \textbf{220\,V交流挡的安全条件}：LED反向耐压通常仅5\,V左右，必须反并联一只二极管（如1N4007）承受负半周；半波工作时电阻功耗约0.24\,W，加反并二极管后约0.47\,W，故电阻额定功率至少1/2\,W（建议1\,W），耐压需500\,V以上或由两只电阻串联分担。该电路为非隔离市电，仅可用于完全绝缘的封闭指示灯内部，不得外露触点；批量产品宜选用带安规电容降压、保险丝和泄放电阻的认证模块，或成品220\,V指示灯。
+    \item \textbf{电阻功率校验}：无论哪一挡电压，均应按式~\ref{eq:led_resistor}复算功率并留足余量，避免电阻过热变值。
+\end{itemize}
+
 \section{LED应用场景}
 \label{sec:led_applications}
 
