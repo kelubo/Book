@@ -1,0 +1,125 @@
+% bookstyle.sty —— 统一书籍分类样式（简洁版：上半书名，下半分类配图）
+% 用法：导言区 \usepackage{bookstyle} 后写一行 \bookclass{01}
+% 分类（四组编号，可扩展）：
+%   0x 自然科学与技术：01 技术工程 / 02 数理基础 / 03 化学 / 04 天文 / 05 医药卫生
+%                      06 生物生态 / 07 农学园艺 / 08 地理地质 / 09 计算机
+%   1x 人文社科：      10 文学 / 11 哲学宗教 / 12 心理学 / 13 经济管理 / 14 法律政治 / 15 教育
+%   2x 古籍类：        21 蒙学启蒙 / 22 古籍整理 / 23 史书 / 24 兵书
+%   3x 生活与艺术：    31 艺术 / 32 音乐 / 33 语言 / 34 体育 / 35 美食 / 36 综合其他
+% 每类只换：主色 + 下半部配图；封面骨架全书统一。
+% 单本书想换图：\bookcoverimage{图片路径}（可覆盖默认分类图）。
+% 自己新增分类：加一行 \bkcatdef{编号}{HTML色号}{分类名}{图片文件名} 即可。
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bookstyle}[2026/12/29 统一书籍分类样式]
+
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{fancyhdr}
+% 书名隶书：华文隶书（笔画圆润有毛笔韵味）；书名请用简体字——STLiti 只覆盖简体字库，繁体会回退宋体混排
+\setCJKfamilyfont{lishu}{STLiti}[AutoFakeBold=2.5]
+\newcommand{\btlishu}{\CJKfamily{lishu}}
+\setlength{\headheight}{26pt}
+\addtolength{\topmargin}{-14pt}
+
+% 分类配图所在目录（模板移至 D:/Git/Book/0_book/Images；各书库可重定义 \bookimagepath）
+\newcommand{\bookimagepath}{D:/Git/Book/0_book/Images/}
+
+% 分类注册表：\bkcatdef{编号}{HTML主色}{分类名}{配图文件名}
+\def\bkcatdef#1#2#3#4{%
+  \expandafter\gdef\csname bkcat@#1\endcsname{#2}%
+  \expandafter\gdef\csname bkcat@#1@l\endcsname{#3}%
+  \expandafter\gdef\csname bkcat@#1@i\endcsname{#4}}
+
+\bkcatdef{01}{2B4C7E}{技术工程}{分类01技术.jpg}
+\bkcatdef{02}{4B3F72}{数理基础}{分类02数理.jpg}
+\bkcatdef{03}{2E8B8B}{化学}{分类03化学.jpg}
+\bkcatdef{04}{1F3A5F}{天文}{分类04天文.jpg}
+\bkcatdef{05}{2E6B5E}{医药卫生}{分类05医药.jpg}
+\bkcatdef{06}{567E3E}{生物生态}{分类06生物.jpg}
+\bkcatdef{07}{6B7A33}{农学园艺}{分类07农学.jpg}
+\bkcatdef{08}{7A5C3E}{地理地质}{分类08地理.jpg}
+\bkcatdef{09}{1E7FA6}{计算机}{分类09计算机.jpg}
+\bkcatdef{10}{A5456E}{文学}{分类10文学.jpg}
+\bkcatdef{11}{6E5E7E}{哲学宗教}{分类11哲学.jpg}
+\bkcatdef{12}{9B6B8D}{心理学}{分类12心理.jpg}
+\bkcatdef{13}{A08030}{经济管理}{分类13经管.jpg}
+\bkcatdef{14}{566B84}{法律政治}{分类14法律.jpg}
+\bkcatdef{15}{5E8C7E}{教育}{分类15教育.jpg}
+\bkcatdef{21}{A6761D}{蒙学启蒙}{分类21蒙学.jpg}
+\bkcatdef{22}{9A3324}{古籍整理}{分类22古籍.jpg}
+\bkcatdef{23}{3C3C46}{史书}{分类23史书.jpg}
+\bkcatdef{24}{4A5D75}{兵书}{分类24兵书.jpg}
+\bkcatdef{31}{5E3A5E}{艺术}{分类31艺术.jpg}
+\bkcatdef{32}{555E9C}{音乐}{分类32音乐.jpg}
+\bkcatdef{33}{B05C3E}{语言}{分类33语言.jpg}
+\bkcatdef{34}{BC4B3C}{体育}{分类34体育.jpg}
+\bkcatdef{35}{D2854C}{美食}{分类35美食.jpg}
+\bkcatdef{36}{8C5A3C}{综合其他}{分类36综合.jpg}
+
+\newcommand{\bookclass}[1]{%
+  \ifcsname bkcat@#1\endcsname
+    \edef\catcolor{\csname bkcat@#1\endcsname}%
+    \edef\catlabel{\csname bkcat@#1@l\endcsname}%
+    \edef\catimage{\csname bkcat@#1@i\endcsname}%
+  \else
+    \edef\catcolor{8C5A3C}\edef\catlabel{综合其他}\edef\catimage{分类36综合.jpg}%
+  \fi
+  \definecolor{catmain}{HTML}{\catcolor}%
+}
+
+% 单本书自定义配图（放在 \bookclass 之后）
+\def\bk@image{}
+\newcommand{\bookcoverimage}[1]{\def\bk@image{#1}}
+
+% 朝代信息（古籍用，显示在书名下方、作者之前；现代书不设置）
+\def\bk@dynasty{}
+\newcommand{\bookdynasty}[1]{\def\bk@dynasty{#1}}
+
+% ---- 封面：上半书名/朝代/作者/日期，下半配图铺满 ----
+\makeatletter
+\newcommand{\bookcover}{%
+  \definecolor{bookmain}{HTML}{\catcolor}%
+  \definecolor{bookmute}{HTML}{6E6A64}%
+  \clearpage
+  \thispagestyle{empty}
+  % 下半部配图：宽度铺满整页，底边贴页底（overlay 不占版面，零宽盒消除溢出警告）
+  \noindent\hbox to 0pt{\hss
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south,inner sep=0pt] at (current page.south) {%
+      \ifx\bk@image\empty
+        \includegraphics[width=\paperwidth]{\bookimagepath\catimage}%
+      \else
+        \includegraphics[width=\paperwidth]{\bk@image}%
+      \fi};
+  \end{tikzpicture}\hss}\par
+  % 上半部文字：相对纸面水平居中（不受版心边距影响），顶部距页顶约 3.2cm
+  \noindent\hbox to 0pt{\hss
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north,inner sep=0pt] at ([yshift=-5.4cm]current page.north) {%
+      \begin{minipage}{\textwidth}\centering
+        {\color{bookmain}\btlishu\fontsize{48}{62}\selectfont \@title}
+        \par\vspace{9mm}
+        % 朝代紧贴人名前，同一行（如「〔唐〕白行简 撰」）；无朝代时只显示作者
+        {\color{bookmute}\zihao{4} \ifx\bk@dynasty\empty\else\bk@dynasty\hspace{0.4em}\fi \@author}
+        \par\vspace{8mm}
+        {\color{bookmute}\zihao{-5} \@date}
+      \end{minipage}};
+  \end{tikzpicture}\hss}%
+  \null
+  \clearpage
+}
+\makeatother
+
+% ---- 页眉页脚：分类色细线 + 分类名，简洁且可一眼识别 ----
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\color{catmain}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[LE]{\color{catmain}\small\catlabel}
+\fancyhead[RO]{\color{catmain}\small\leftmark}
+\fancyfoot[C]{\color{catmain}\small\thepage}
+
+\endinput
