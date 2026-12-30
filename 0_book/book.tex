@@ -1,4 +1,3 @@
-% book模板
 % book模板.tex
 
 \documentclass[12pt,UTF8]{ctexbook}
@@ -8,18 +7,16 @@
 
 % 设置字体，并解决显示难检字问题。
 \xeCJKsetup{AutoFallBack=true}
-% 注意：ctexbook类已默认设置SimSun为CJKrmdefault
-% 以下设置用于确保字体回退和扩展字体可用
-% 仅设置扩展字体以避免与默认设置冲突
+% 注意：ctexbook 类默认 SimSun，此处补全扩展字体回退，确保古籍难检字可用。
+\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi, FallBack=SimSun-ExtB]
 \setCJKfamilyfont{hei}{SimHei}
 \setCJKfamilyfont{kai}{KaiTi}
 
-% 目录 chapter 级别加点（.）。
+% 目录 chapter 级别加点（.），并统一 section/subsection 格式。
 \usepackage{titletoc}
 \titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
-
-% 支持目录点击跳转
-\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\titlecontents{section}[2em]{\vspace{1.5mm}}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+\titlecontents{subsection}[4em]{\vspace{1mm}}{\contentspush{\thecontentslabel\hspace{0.6em}}}{}{\titlerule*[8pt]{.}\contentspage}
 
 % 设置 part 和 chapter 标题格式。
 \ctexset{
@@ -37,8 +34,13 @@
 % 设置署名格式。
 \newenvironment{shuming}{\hfill\zihao{4}}
 
-% 注脚每页重新编号，避免编号过大。
+% 注脚每页重新编号，避免编号过大（须在 hyperref 之前加载）。
 \usepackage[perpage]{footmisc}
+
+% 数学符号与表格（缺字方框、三线表等常用支持）。
+\usepackage{amsmath,amssymb}
+\usepackage{tabularx,booktabs}
+\usepackage{varwidth}
 
 % 设置古文原文格式。
 \newenvironment{yuanwen}{\heiti\zihao{4}}
@@ -67,31 +69,11 @@
 	showstringspaces=false,
 }
 
-\title{\heiti\zihao{0} 题目}
-\author{WangFei}
-\date{\today}
+% 目录点击跳转（链接色取柔和墨灰，不刺眼）。
+\usepackage[colorlinks,linkcolor=black!75!black,citecolor=black!75!black,urlcolor=blue!50!black]{hyperref}
 
-\begin{document}
-
-\maketitle
-\tableofcontents
-
-\frontmatter
-\chapter{前言、序言}
-
-\mainmatter
-
-% 增加空行
-~\\
-
-% 增加字间间隔，适用于三字经、诗文等。
- \qquad  
-
-% 空心方框
-
+% 空心方框与方块序列（古文缺字示意）。
 \newcommand{\khfk}{\raisebox{0.8ex}{\framebox[0.6em][c]{}}}
-
-% 定义带间隔的方块序列
 \newcommand{\khfks}[1]{%
   \ifnum#1>0%
     \khfk%
@@ -100,13 +82,38 @@
   \fi%
 }
 
+% 空白过渡页（twoside 章前补页）一律不显示页码。
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+  \hbox{}\thispagestyle{empty}\newpage\fi\fi}
+\makeatother
+
+\title{\heiti\zihao{0} 题目}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% 目录单独用罗马数字页码；前言起算正文，阿拉伯数字从 1 开始。
+\frontmatter
+\tableofcontents
+
+\mainmatter
+
+\chapter{前言、序言}
+
+% 增加字间间隔，适用于三字经、诗文等。
+% 示例：\qquad 三字经 · 百家姓 · 千字文
+
 古文中的应用：子曰：\khfks{4}，不亦乐乎？
 
 \chapter{1}
 \section{1}
 \section{2}
 剪灯新话
-《剪灯新话》，明代文言短篇小说，中国十大禁书之一，作者是瞿佑。最早在洪武十一年编订成帙，以抄本流行。\\
+《剪灯新话》，明代文言短篇小说，中国十大禁书之一，作者是瞿佑。最早在洪武十一年编订成帙，以抄本流行。
 
 % 古文原文
 \begin{yuanwen}
