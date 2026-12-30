@@ -1,16 +1,27 @@
 % book模板.tex
 
-\documentclass[12pt,UTF8]{ctexbook}
+\documentclass[fontset=none,12pt,UTF8]{ctexbook}
 
 % 设置纸张信息。
 \input{../common/page}
 
 % 设置字体，并解决显示难检字问题。
+% 用 fontset=none 自行声明字体，避免与 ctexbook 默认 SimSun 重复定义而报 Redefining CJKfamily 警告。
 \xeCJKsetup{AutoFallBack=true}
-% 注意：ctexbook 类默认 SimSun，此处补全扩展字体回退，确保古籍难检字可用。
 \setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi, FallBack=SimSun-ExtB]
-\setCJKfamilyfont{hei}{SimHei}
-\setCJKfamilyfont{kai}{KaiTi}
+\setCJKsansfont{SimHei}[FallBack=SimSun-ExtB]
+\setCJKmonofont{SimSun}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{zhsong}{SimSun}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{zhhei}{SimHei}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{zhkai}{KaiTi}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{zhfs}{FangSong}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{hei}{SimHei}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{kai}{KaiTi}[FallBack=SimSun-ExtB]
+\newcommand{\song}{\CJKfamily{zhsong}}
+\newcommand{\hei}{\CJKfamily{zhhei}}
+\newcommand{\heiti}{\CJKfamily{zhhei}}
+\newcommand{\kai}{\CJKfamily{zhkai}}
+\newcommand{\fs}{\CJKfamily{zhfs}}
 
 % 目录 chapter 级别加点（.），并统一 section/subsection 格式。
 \usepackage{titletoc}
