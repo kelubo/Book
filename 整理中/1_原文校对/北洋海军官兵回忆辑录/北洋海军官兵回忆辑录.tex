@@ -1,0 +1,110 @@
+% 北洋海军官兵回忆辑录
+% 北洋海军官兵回忆辑录.tex
+% 原书照片逐段录入底稿；后续其他书籍合并进来时，在 references.bib 追加条目，
+% 并在本文件追加 \input{parts/NN}（NN 为扁平两位编号；00 为总序，01~06 为本书六份史料）。
+
+\documentclass[fontset=none,12pt,UTF8,twoside,openany]{ctexbook}
+
+% 纸张与装订设置（与 Book 仓库统一）。
+\input{../../../common/page}
+
+% 字体设置，并解决显示难检字问题（沿用 0_book/book.tex）。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi, FallBack=SimSun-ExtB]
+\setCJKsansfont{SimHei}[FallBack=SimSun-ExtB]
+\setCJKmonofont{SimSun}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{zhsong}{SimSun}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{zhhei}{SimHei}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{zhkai}{KaiTi}[FallBack=SimSun-ExtB]
+\setCJKfamilyfont{zhfs}{FangSong}[FallBack=SimSun-ExtB]
+\newcommand{\song}{\CJKfamily{zhsong}}
+\newcommand{\hei}{\CJKfamily{zhhei}}
+\newcommand{\heiti}{\CJKfamily{zhhei}}
+\newcommand{\kai}{\CJKfamily{zhkai}}
+\newcommand{\fs}{\CJKfamily{zhfs}}
+
+% 目录 chapter 级别加点（.），并统一 section/subsection 格式。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+\titlecontents{section}[2em]{\vspace{1.5mm}}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+\titlecontents{subsection}[4em]{\vspace{1mm}}{\contentspush{\thecontentslabel\hspace{0.6em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 篇、章编号格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={,},
+	chapter/number={\chinese{chapter}}
+}
+
+% 图片与浮动体。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+\usepackage{float}
+
+% 脚注：按原书每页原有的校注编号照录（行内上标 (N)，页末〔N〕）。
+\usepackage{footmisc}
+\newcommand{\fnmark}[1]{\textsuperscript{(#1)}}
+\newcommand{\fntext}[2]{\footnotetext[#1]{#2}}
+\makeatletter
+\renewcommand{\@makefnmark}{\hbox{\normalfont\zihao{-6}〔\@thefnmark〕}}
+\makeatother
+
+% 表格、公式、列表与颜色。
+\usepackage{amsmath,amssymb}
+\usepackage{tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+% 古文原文格式与段落间距。
+\newenvironment{yuanwen}{\heiti\zihao{4}}
+\AtBeginDocument{\setlength{\parskip}{10pt plus 3pt minus 1pt}}
+
+% 原书页码标记：行内小字，避免双面排版下页边注丢失。
+\newcommand{\origpage}[1]{{\zihao{-6}\color{black!55}〔原书 p.#1〕}}
+
+% 缺字示意（与 0_book/book.tex 一致）。
+\newcommand{\khfk}{\raisebox{0.8ex}{\framebox[0.6em][c]{}}}
+\newcommand{\khfks}[1]{%
+  \ifnum#1>0%
+    \khfk%
+    \ifnum#1>1\,\fi%
+    \khfks{\numexpr#1-1\relax}%
+  \fi%
+}
+
+% 目录点击跳转。
+\usepackage[colorlinks,linkcolor=black!75!black,citecolor=black!75!black,urlcolor=blue!50!black]{hyperref}
+
+% 参考文献：以书名建条目，合并进来的其他书籍同样登记在 references.bib。
+\usepackage[style=gb7714-2015,backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\title{\heiti\zihao{0} 北洋海军官兵回忆辑录}
+\author{卢毓英等 著 \quad 孙建军 整理校注}
+\date{山东画报出版社 · 2017年7月}
+
+\begin{document}
+
+\maketitle
+
+\frontmatter
+\tableofcontents
+
+\input{parts/00}
+\input{frontmatter}
+
+\mainmatter
+
+% 以下六份史料按国家出版发行信息公共服务平台所载目录预设，待照片到位后逐段录入。
+\input{parts/01}
+\input{parts/02}
+\input{parts/03}
+\input{parts/04}
+\input{parts/05}
+\input{parts/06}
+
+\backmatter
+\printbibliography[title=参考文献]
+
+\end{document}
